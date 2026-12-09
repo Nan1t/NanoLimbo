@@ -41,6 +41,7 @@ Symbol `X` means all minor versions.
 - [x] 26.1.X
 - [x] 26.2
 - [x] 26.3
+- [x] 26.4
 
 The server **doesn't** support snapshots.
 
