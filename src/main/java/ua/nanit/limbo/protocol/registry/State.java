@@ -194,7 +194,8 @@ public enum State {
                     map(0x15, V1_20_3, V1_20_3),
                     map(0x1D, V1_20_5, V1_21_4),
                     map(0x1C, V1_21_5, V1_21_7),
-                    map(0x20, V1_21_9, Version.getMax())
+                    map(0x20, V1_21_9, V26_3),
+                    map(0x21, V26_4, Version.getMax())
             );
             clientBound.register(PacketDeclareCommands::new,
                     map(0x11, V1_13, V1_14_4),
@@ -206,7 +207,8 @@ public enum State {
                     map(0x0E, V1_19_3, V1_19_3),
                     map(0x10, V1_19_4, V1_20),
                     map(0x11, V1_20_2, V1_21_4),
-                    map(0x10, V1_21_5, Version.getMax())
+                    map(0x10, V1_21_5, V26_3),
+                    map(0x11, V26_4, Version.getMax())
             );
             clientBound.register(PacketLogin::new,
                     map(0x01, V1_7_2, V1_8),
@@ -226,7 +228,8 @@ public enum State {
                     map(0x2B, V1_21_5, V1_21_7),
                     map(0x30, V1_21_9, V1_21_11),
                     map(0x31, V26_1, V26_2),
-                    map(0x32, V26_3, Version.getMax())
+                    map(0x32, V26_3, V26_3),
+                    map(0x33, V26_4, Version.getMax())
             );
             clientBound.register(PacketPluginMessage::new,
                     map(0x19, V1_13, V1_13_2),
@@ -241,7 +244,8 @@ public enum State {
                     map(0x17, V1_19_4, V1_20),
                     map(0x18, V1_20_2, V1_20_3),
                     map(0x19, V1_20_5, V1_21_4),
-                    map(0x18, V1_21_5, Version.getMax())
+                    map(0x18, V1_21_5, V26_3),
+                    map(0x19, V26_4, Version.getMax())
             );
             clientBound.register(PacketPlayerAbilities::new,
                     map(0x39, V1_7_2, V1_8),
@@ -263,7 +267,8 @@ public enum State {
                     map(0x39, V1_21_5, V1_21_7),
                     map(0x3E, V1_21_9, V1_21_11),
                     map(0x40, V26_1, V26_2),
-                    map(0x41, V26_3, Version.getMax())
+                    map(0x41, V26_3, V26_3),
+                    map(0x42, V26_4, Version.getMax())
             );
             clientBound.register(PacketPlayerPositionAndLook::new,
                     map(0x08, V1_7_2, V1_8),
@@ -285,7 +290,8 @@ public enum State {
                     map(0x41, V1_21_5, V1_21_7),
                     map(0x46, V1_21_9, V1_21_11),
                     map(0x48, V26_1, V26_2),
-                    map(0x49, V26_3, Version.getMax())
+                    map(0x49, V26_3, V26_3),
+                    map(0x4A, V26_4, Version.getMax())
             );
             clientBound.register(PacketKeepAlive::new,
                     map(0x00, V1_7_2, V1_8),
@@ -306,7 +312,8 @@ public enum State {
                     map(0x26, V1_21_5, V1_21_7),
                     map(0x2B, V1_21_9, V1_21_11),
                     map(0x2C, V26_1, V26_2),
-                    map(0x2D, V26_3, Version.getMax())
+                    map(0x2D, V26_3, V26_3),
+                    map(0x2E, V26_4, Version.getMax())
             );
             clientBound.register(PacketChatMessage::new,
                     map(0x02, V1_7_2, V1_8),
@@ -326,7 +333,8 @@ public enum State {
                     map(0x72, V1_21_5, V1_21_7),
                     map(0x77, V1_21_9, V1_21_11),
                     map(0x79, V26_1, V26_2),
-                    map(0x7C, V26_3, Version.getMax())
+                    map(0x7C, V26_3, V26_3),
+                    map(0x7D, V26_4, Version.getMax())
             );
             clientBound.register(PacketBossBar::new,
                     map(0x0C, V1_9, V1_14_4),
@@ -336,7 +344,8 @@ public enum State {
                     map(0x0A, V1_19, V1_19_3),
                     map(0x0B, V1_19_4, V1_20),
                     map(0x0A, V1_20_2, V1_21_4),
-                    map(0x09, V1_21_5, Version.getMax())
+                    map(0x09, V1_21_5, V26_3),
+                    map(0x0A, V26_4, Version.getMax())
             );
             clientBound.register(PacketPlayerInfo::new,
                     map(0x38, V1_7_2, V1_8),
@@ -358,7 +367,8 @@ public enum State {
                     map(0x3F, V1_21_5, V1_21_7),
                     map(0x44, V1_21_9, V1_21_11),
                     map(0x46, V26_1, V26_2),
-                    map(0x47, V26_3, Version.getMax())
+                    map(0x47, V26_3, V26_3),
+                    map(0x48, V26_4, Version.getMax())
             );
             clientBound.register(PacketTitleLegacy::new,
                     map(0x45, V1_8, V1_11_1),
@@ -382,7 +392,8 @@ public enum State {
                     map(0x6B, V1_21_5, V1_21_7),
                     map(0x70, V1_21_9, V1_21_11),
                     map(0x72, V26_1, V26_2),
-                    map(0x74, V26_3, Version.getMax())
+                    map(0x74, V26_3, V26_3),
+                    map(0x75, V26_4, Version.getMax())
             );
             clientBound.register(PacketTitleSetSubTitle::new,
                     map(0x57, V1_17, V1_17_1),
@@ -397,7 +408,8 @@ public enum State {
                     map(0x69, V1_21_5, V1_21_7),
                     map(0x6E, V1_21_9, V1_21_11),
                     map(0x70, V26_1, V26_2),
-                    map(0x72, V26_3, Version.getMax())
+                    map(0x72, V26_3, V26_3),
+                    map(0x73, V26_4, Version.getMax())
             );
             clientBound.register(PacketTitleTimes::new,
                     map(0x5A, V1_17, V1_17_1),
@@ -412,7 +424,8 @@ public enum State {
                     map(0x6C, V1_21_5, V1_21_7),
                     map(0x71, V1_21_9, V1_21_11),
                     map(0x73, V26_1, V26_2),
-                    map(0x75, V26_3, Version.getMax())
+                    map(0x75, V26_3, V26_3),
+                    map(0x76, V26_4, Version.getMax())
             );
             clientBound.register(PacketPlayerListHeader::new,
                     map(0x47, V1_8, V1_8),
@@ -437,7 +450,8 @@ public enum State {
                     map(0x73, V1_21_5, V1_21_7),
                     map(0x78, V1_21_9, V1_21_11),
                     map(0x7A, V26_1, V26_2),
-                    map(0x7D, V26_3, Version.getMax())
+                    map(0x7D, V26_3, V26_3),
+                    map(0x7E, V26_4, Version.getMax())
             );
             clientBound.register(PacketSpawnPosition::new,
                     map(0x4C, V1_19_3, V1_19_3),
@@ -449,7 +463,8 @@ public enum State {
                     map(0x5A, V1_21_5, V1_21_7),
                     map(0x5F, V1_21_9, V1_21_11),
                     map(0x61, V26_1, V26_2),
-                    map(0x63, V26_3, Version.getMax())
+                    map(0x63, V26_3, V26_3),
+                    map(0x64, V26_4, Version.getMax())
             );
             clientBound.register(PacketGameEvent::new,
                     map(0x20, V1_20_3, V1_20_3),
@@ -457,7 +472,8 @@ public enum State {
                     map(0x23, V1_21_2, V1_21_4),
                     map(0x22, V1_21_5, V1_21_7),
                     map(0x26, V1_21_9, V26_2),
-                    map(0x27, V26_3, Version.getMax())
+                    map(0x27, V26_3, V26_3),
+                    map(0x28, V26_4, Version.getMax())
             );
             clientBound.register(PacketChunkWithLight::new,
                     map(0x25, V1_20_3, V1_20_3),
@@ -466,7 +482,8 @@ public enum State {
                     map(0x27, V1_21_5, V1_21_7),
                     map(0x2C, V1_21_9, V1_21_11),
                     map(0x2D, V26_1, V26_2),
-                    map(0x2E, V26_3, Version.getMax())
+                    map(0x2E, V26_3, V26_3),
+                    map(0x2F, V26_4, Version.getMax())
             );
         }
     };

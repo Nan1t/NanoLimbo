@@ -129,7 +129,9 @@ public class PacketLogin implements PacketOut {
                 msg.writeNamespacedKey(this.dimension.getKey());
             }
             msg.writeNamespacedKey(this.dimension.getKey());
-            msg.writeLong(this.seed);
+            if (version.less(Version.V26_4)) {
+                msg.writeLong(this.seed);
+            }
             if (version.moreOrEqual(Version.V26_3)) {
                 msg.writeVarInt(this.gameMode);
                 msg.writeVarInt(this.previousGameMode + 1);
@@ -139,7 +141,9 @@ public class PacketLogin implements PacketOut {
             }
         }
         if (version.moreOrEqual(Version.V1_16)) {
-            msg.writeBoolean(this.debug);
+            if (version.less(Version.V26_4)) {
+                msg.writeBoolean(this.debug);
+            }
             msg.writeBoolean(this.flat);
         }
         if (version.moreOrEqual(Version.V1_19)) {
