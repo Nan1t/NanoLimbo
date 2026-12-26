@@ -1,5 +1,6 @@
 plugins {
     id("java")
+    id("maven-publish")
     alias(libs.plugins.shadow)
     alias(libs.plugins.buildconfig)
 }
@@ -76,10 +77,43 @@ tasks {
 java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
+
+    withSourcesJar()
+    withJavadocJar()
+}
+
+// Publish the regular jar with its dependencies declared in the POM.
+// The shaded jar is the standalone server and is attached to GitHub releases instead.
+shadow {
+    addShadowVariantIntoJavaComponent = false
 }
 
 buildConfig {
     className("BuildConfig")
     packageName("ua.nanit.limbo")
     buildConfigField("LIMBO_VERSION", provider { "${project.version}" })
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            // GitHub Packages rejects uppercase artifact ids
+            artifactId = "nano-limbo"
+            from(components["java"])
+        }
+    }
+
+    repositories {
+        // Set by GitHub Actions, so forks publish to their own registry
+        System.getenv("GITHUB_REPOSITORY")?.let { repository ->
+            maven {
+                name = "GitHubPackages"
+                url = uri("https://maven.pkg.github.com/${repository.lowercase()}")
+                credentials {
+                    username = System.getenv("GITHUB_ACTOR")
+                    password = System.getenv("GITHUB_TOKEN")
+                }
+            }
+        }
+    }
 }
