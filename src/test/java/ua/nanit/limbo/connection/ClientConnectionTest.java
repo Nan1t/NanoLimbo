@@ -27,11 +27,9 @@ import ua.nanit.limbo.configuration.LimboConfig;
 import ua.nanit.limbo.connection.pipeline.PacketDecoder;
 import ua.nanit.limbo.connection.pipeline.PacketEncoder;
 import ua.nanit.limbo.protocol.ByteMessage;
-import ua.nanit.limbo.protocol.PacketSnapshot;
 import ua.nanit.limbo.protocol.packets.PacketHandshake;
 import ua.nanit.limbo.protocol.packets.login.PacketLoginPluginResponse;
 import ua.nanit.limbo.protocol.packets.login.PacketLoginStart;
-import ua.nanit.limbo.protocol.packets.login.PacketLoginSuccess;
 import ua.nanit.limbo.protocol.registry.State;
 import ua.nanit.limbo.protocol.registry.Version;
 import ua.nanit.limbo.server.Connections;
@@ -61,7 +59,6 @@ class ClientConnectionTest {
 
     private final List<EmbeddedChannel> channels = new ArrayList<>();
     private LimboServer server;
-    private PacketSnapshot previousLoginSuccess;
 
     @BeforeEach
     void setUp() throws Exception {
@@ -71,19 +68,11 @@ class ClientConnectionTest {
         setField("config", config);
         setField("connections", new Connections(config));
         setField("packetHandler", new PacketHandler(server));
-
-        previousLoginSuccess = PacketSnapshots.PACKET_LOGIN_SUCCESS;
-        PacketLoginSuccess success = new PacketLoginSuccess(UUID.randomUUID(), "Limbo", UUID.randomUUID());
-        PacketSnapshots.PACKET_LOGIN_SUCCESS = PacketSnapshot.of(success, Version.V1_20_2);
     }
 
     @AfterEach
     void tearDown() {
-        try {
-            channels.forEach(EmbeddedChannel::finishAndReleaseAll);
-        } finally {
-            PacketSnapshots.PACKET_LOGIN_SUCCESS = previousLoginSuccess;
-        }
+        channels.forEach(EmbeddedChannel::finishAndReleaseAll);
     }
 
     @Test
@@ -205,6 +194,7 @@ class ClientConnectionTest {
             message.writeString("127.0.0.1");
             message.writeUuid(uuid);
             message.writeString(username);
+            message.writeVarInt(0);
             payload = message.toByteArray();
         } finally {
             message.release();

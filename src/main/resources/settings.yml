@@ -23,11 +23,10 @@ ping:
 # Available dimensions: OVERWORLD, THE_NETHER, THE_END
 dimension: THE_END
 
-# Whether to display the player in the player list
+# Whether to display the player in the player list, which they also need to see their own skin
 # For 1.16.5 clients, the player list will be sent even if disabled, to avoid crash
 playerList:
   enable: true
-  username: "NanoLimbo"
 
 # Whether to display header and footer in player list
 # For 1.8+ clients

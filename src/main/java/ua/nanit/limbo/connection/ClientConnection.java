@@ -36,8 +36,10 @@ import ua.nanit.limbo.connection.pipeline.PacketEncoder;
 import ua.nanit.limbo.protocol.Packet;
 import ua.nanit.limbo.protocol.PacketSnapshot;
 import ua.nanit.limbo.protocol.packets.login.PacketLoginDisconnect;
+import ua.nanit.limbo.protocol.packets.login.PacketLoginSuccess;
 import ua.nanit.limbo.protocol.packets.play.PacketDisconnect;
 import ua.nanit.limbo.protocol.packets.play.PacketKeepAlive;
+import ua.nanit.limbo.protocol.packets.play.PacketPlayerInfo;
 import ua.nanit.limbo.protocol.registry.State;
 import ua.nanit.limbo.protocol.registry.Version;
 import ua.nanit.limbo.server.LimboServer;
@@ -153,7 +155,7 @@ public class ClientConnection extends ChannelInboundHandlerAdapter {
             oldConnection.disconnect(Component.text("You logged in from another location", NamedTextColor.RED));
         }
 
-        sendPacket(PacketSnapshots.PACKET_LOGIN_SUCCESS);
+        sendPacket(new PacketLoginSuccess(getUuid(), getUsername(), UUID.randomUUID()));
 
         // Preparing for configuration mode
         if (clientVersion.moreOrEqual(Version.V1_20_2)) {
@@ -182,7 +184,12 @@ public class ClientConnection extends ChannelInboundHandlerAdapter {
             }
 
             if (server.getConfig().isUsePlayerList() || clientVersion.equals(Version.V1_16_4)) {
-                writePacket(PacketSnapshots.PACKET_PLAYER_INFO);
+                // Clients take their own skin from the entry with their UUID
+                writePacket(new PacketPlayerInfo(server.getConfig().getGameMode(), getUsername(), getUuid(), gameProfile.getTextures()));
+            }
+
+            if (clientVersion.moreOrEqual(Version.V1_8)) {
+                writePacket(PacketSnapshots.PACKET_SKIN_LAYERS);
             }
 
             if (clientVersion.moreOrEqual(Version.V1_13)) {

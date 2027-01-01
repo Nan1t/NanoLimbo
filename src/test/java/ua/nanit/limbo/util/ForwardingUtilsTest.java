@@ -20,6 +20,7 @@ package ua.nanit.limbo.util;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import ua.nanit.limbo.connection.GameProfile;
 import ua.nanit.limbo.util.ForwardingUtils.LegacyForwarding;
 
 import java.util.UUID;
@@ -72,6 +73,25 @@ class ForwardingUtilsTest {
                 Arguments.of("JSON object address", handshake("host", "{}", UUID_TEXT), null),
                 Arguments.of("JSON array address", handshake("host", "[]", UUID_TEXT), null),
                 Arguments.of("marker must start the field", handshake("host", "prefix" + FLOODGATE, "127.0.0.1", UUID_TEXT), null)
+        );
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("skins")
+    void parsesTextures(String name, String properties, GameProfile.Textures expected) {
+        assertEquals(expected, ForwardingUtils.parseTextures(properties));
+    }
+
+    static Stream<Arguments> skins() {
+        return Stream.of(
+                Arguments.of("unsigned", PROPERTIES, new GameProfile.Textures("skin", null)),
+                Arguments.of("signed, after another property",
+                        "[{\"name\":\"extra\",\"value\":\"\"},{\"name\":\"textures\",\"value\":\"skin\",\"signature\":\"signed\"}]",
+                        new GameProfile.Textures("skin", "signed")),
+                Arguments.of("no properties", null, null),
+                Arguments.of("empty field", "", null),
+                Arguments.of("no skin", "[]", null),
+                Arguments.of("broken JSON", "[{", null)
         );
     }
 

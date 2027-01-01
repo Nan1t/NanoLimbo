@@ -21,6 +21,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
+import org.checkerframework.checker.nullness.qual.Nullable;
+import ua.nanit.limbo.connection.GameProfile;
 import ua.nanit.limbo.protocol.ByteMessage;
 import ua.nanit.limbo.protocol.PacketOut;
 import ua.nanit.limbo.protocol.registry.Version;
@@ -39,6 +41,7 @@ public class PacketPlayerInfo implements PacketOut {
     private int gameMode = 3;
     private String username = "";
     private UUID uuid;
+    private GameProfile.@Nullable Textures textures;
 
     @Override
     public void encode(@NonNull ByteMessage msg, @NonNull Version version) {
@@ -57,7 +60,7 @@ public class PacketPlayerInfo implements PacketOut {
                 msg.writeVarInt(1); // Array length (1 element)
                 msg.writeUuid(this.uuid); // UUID
                 msg.writeString(this.username); //Username
-                msg.writeVarInt(0); //Properties (0 is empty)
+                writeProperties(msg);
 
                 msg.writeVarInt(this.gameMode); //Gamemode
                 msg.writeBoolean(true); //Update listed
@@ -68,7 +71,7 @@ public class PacketPlayerInfo implements PacketOut {
             msg.writeVarInt(1);
             msg.writeUuid(this.uuid);
             msg.writeString(this.username);
-            msg.writeVarInt(0);
+            writeProperties(msg);
             msg.writeVarInt(this.gameMode);
             msg.writeVarInt(60);
             msg.writeBoolean(false);
@@ -76,6 +79,20 @@ public class PacketPlayerInfo implements PacketOut {
             if (version.moreOrEqual(Version.V1_19)) {
                 msg.writeBoolean(false);
             }
+        }
+    }
+
+    private void writeProperties(@NonNull ByteMessage msg) {
+        if (this.textures == null) {
+            msg.writeVarInt(0);
+            return;
+        }
+        msg.writeVarInt(1);
+        msg.writeString("textures");
+        msg.writeString(this.textures.value());
+        msg.writeBoolean(this.textures.signature() != null);
+        if (this.textures.signature() != null) {
+            msg.writeString(this.textures.signature());
         }
     }
 
