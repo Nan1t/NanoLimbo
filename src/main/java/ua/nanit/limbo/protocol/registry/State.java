@@ -468,6 +468,27 @@ public enum State {
                     map(0x2D, V26_1, V26_2),
                     map(0x2E, V26_3, Version.getMax())
             );
+            clientBound.register(PacketSkinLayers::new,
+                    map(0x1C, V1_8, V1_8),
+                    map(0x39, V1_9, V1_11_1),
+                    map(0x3B, V1_12, V1_12),
+                    map(0x3C, V1_12_1, V1_12_2),
+                    map(0x3F, V1_13, V1_13_2),
+                    map(0x43, V1_14, V1_14_4),
+                    map(0x44, V1_15, V1_16_4),
+                    map(0x4D, V1_17, V1_19),
+                    map(0x50, V1_19_1, V1_19_1),
+                    map(0x4E, V1_19_3, V1_19_3),
+                    map(0x52, V1_19_4, V1_20),
+                    map(0x54, V1_20_2, V1_20_2),
+                    map(0x56, V1_20_3, V1_20_3),
+                    map(0x58, V1_20_5, V1_21),
+                    map(0x5D, V1_21_2, V1_21_4),
+                    map(0x5C, V1_21_5, V1_21_7),
+                    map(0x61, V1_21_9, V1_21_11),
+                    map(0x63, V26_1, V26_2),
+                    map(0x65, V26_3, Version.getMax())
+            );
         }
     };
 

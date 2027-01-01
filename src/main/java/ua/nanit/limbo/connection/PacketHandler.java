@@ -72,6 +72,7 @@ public class PacketHandler {
                     if (forwarding != null) {
                         conn.setAddress(forwarding.address());
                         conn.getGameProfile().setUuid(forwarding.uuid());
+                        conn.getGameProfile().setTextures(ForwardingUtils.parseTextures(forwarding.properties()));
                     } else {
                         conn.disconnect(Component.text("You've enabled player info forwarding. You need to connect with proxy", NamedTextColor.RED));
                     }
@@ -193,6 +194,7 @@ public class PacketHandler {
                 GameProfile gameProfile = conn.getGameProfile();
                 gameProfile.setUuid(uuid);
                 gameProfile.setUsername(userName);
+                gameProfile.setTextures(ForwardingUtils.readTextures(msg));
 
                 conn.fireLoginSuccess();
             } finally {

@@ -30,13 +30,11 @@ import ua.nanit.limbo.protocol.packets.configuration.PacketFinishConfiguration;
 import ua.nanit.limbo.protocol.packets.configuration.PacketKnownPacks;
 import ua.nanit.limbo.protocol.packets.configuration.PacketRegistryData;
 import ua.nanit.limbo.protocol.packets.configuration.PacketUpdateTags;
-import ua.nanit.limbo.protocol.packets.login.PacketLoginSuccess;
 import ua.nanit.limbo.protocol.packets.play.*;
 import ua.nanit.limbo.protocol.registry.Version;
 import ua.nanit.limbo.server.LimboServer;
 import ua.nanit.limbo.server.data.Title;
 import ua.nanit.limbo.util.ComponentUtils;
-import ua.nanit.limbo.util.UUIDUtils;
 import ua.nanit.limbo.world.DimensionRegistry;
 import ua.nanit.limbo.world.DimensionType;
 import ua.nanit.limbo.world.VersionedDimension;
@@ -47,12 +45,12 @@ import java.util.concurrent.ThreadLocalRandom;
 @UtilityClass
 public class PacketSnapshots {
 
-    public static PacketSnapshot PACKET_LOGIN_SUCCESS;
     public static PacketSnapshot PACKET_JOIN_GAME;
     public static PacketSnapshot PACKET_SPAWN_POSITION;
     public static PacketSnapshot PACKET_PLUGIN_MESSAGE;
     public static PacketSnapshot PACKET_PLAYER_ABILITIES;
-    public static PacketSnapshot PACKET_PLAYER_INFO;
+    // For 1.8+ clients
+    public static PacketSnapshot PACKET_SKIN_LAYERS;
     public static PacketSnapshot PACKET_DECLARE_COMMANDS;
     public static PacketSnapshot PACKET_JOIN_MESSAGE;
     public static PacketSnapshot PACKET_BOSS_BAR;
@@ -87,18 +85,6 @@ public class PacketSnapshots {
     public static PacketSnapshot PACKET_START_WAITING_CHUNKS;
 
     public static void initPackets(@NonNull LimboServer server) {
-        String playerListName = server.getConfig().getPlayerListUsername();
-        if (playerListName.length() > 16) {
-            playerListName = playerListName.substring(0, 16);
-        }
-
-        final UUID uuid = UUIDUtils.getOfflineModeUuid(playerListName);
-
-        PacketLoginSuccess loginSuccess = new PacketLoginSuccess();
-        loginSuccess.setUsername(playerListName);
-        loginSuccess.setUuid(uuid);
-        loginSuccess.setSessionId(UUID.randomUUID());
-
         PacketLogin packetLogin = new PacketLogin();
         DimensionType dimensionType = server.getConfig().getDimensionType();
         DimensionRegistry dimensionRegistry = server.getDimensionRegistry();
@@ -141,18 +127,14 @@ public class PacketSnapshots {
 
         PacketDeclareCommands declareCommands = new PacketDeclareCommands();
 
-        PacketPlayerInfo info = new PacketPlayerInfo();
-        info.setUsername(playerListName);
-        info.setGameMode(server.getConfig().getGameMode());
-        info.setUuid(uuid);
-
-        PACKET_LOGIN_SUCCESS = PacketSnapshot.of(loginSuccess);
         PACKET_JOIN_GAME = PacketSnapshot.of(packetLogin);
         PACKET_PLAYER_POS_AND_LOOK_LEGACY = PacketSnapshot.of(positionAndLookLegacy);
         PACKET_PLAYER_POS_AND_LOOK = PacketSnapshot.of(positionAndLook);
         PACKET_SPAWN_POSITION = PacketSnapshot.of(packetSpawnPosition);
         PACKET_PLAYER_ABILITIES = PacketSnapshot.of(playerAbilities);
-        PACKET_PLAYER_INFO = PacketSnapshot.of(info);
+        List<Version> allVersions = List.of(Version.values());
+        PACKET_SKIN_LAYERS = PacketSnapshot.of(PacketSkinLayers.class, version -> new PacketSkinLayers(packetLogin.getEntityId()),
+                allVersions.subList(Version.V1_8.ordinal(), allVersions.size()));
 
         PACKET_DECLARE_COMMANDS = PacketSnapshot.of(declareCommands);
 

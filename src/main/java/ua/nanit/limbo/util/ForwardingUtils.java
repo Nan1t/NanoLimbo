@@ -23,7 +23,9 @@ import lombok.NonNull;
 import lombok.experimental.UtilityClass;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import ua.nanit.limbo.connection.ClientConnection;
+import ua.nanit.limbo.connection.GameProfile;
 import ua.nanit.limbo.protocol.ByteMessage;
+import ua.nanit.limbo.server.Log;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -66,6 +68,46 @@ public class ForwardingUtils {
     }
 
     public record LegacyForwarding(String address, UUID uuid, @Nullable String properties) {
+    }
+
+    /**
+     * Get the skin out of the properties of a legacy or BungeeGuard handshake, or null if the player has none.
+     */
+    public static GameProfile.@Nullable Textures parseTextures(@Nullable String properties) {
+        if (properties == null) {
+            return null;
+        }
+        try {
+            for (JsonElement element : JsonParser.parseString(properties).getAsJsonArray()) {
+                JsonObject property = element.getAsJsonObject();
+                if (property.get("name").getAsString().equals("textures")) {
+                    JsonElement signature = property.get("signature");
+                    return new GameProfile.Textures(property.get("value").getAsString(),
+                            signature == null || signature.isJsonNull() ? null : signature.getAsString());
+                }
+            }
+        } catch (RuntimeException e) {
+            // Waiting without a skin is better than not getting in
+            Log.debug("Ignored a skin: %s", e.getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * Get the skin out of the properties that follow the name in Velocity's modern forwarding.
+     */
+    public static GameProfile.@Nullable Textures readTextures(@NonNull ByteMessage msg) {
+        GameProfile.Textures textures = null;
+        int count = msg.readVarInt();
+        for (int i = 0; i < count; i++) {
+            String name = msg.readString();
+            String value = msg.readString();
+            String signature = msg.readBoolean() ? msg.readString() : null;
+            if (name.equals("textures")) {
+                textures = new GameProfile.Textures(value, signature);
+            }
+        }
+        return textures;
     }
 
     public static boolean checkVelocityKeyIntegrity(@NonNull ClientConnection conn,
@@ -137,6 +179,7 @@ public class ForwardingUtils {
 
         conn.setAddress(socketAddressHostname);
         conn.getGameProfile().setUuid(uuid);
+        conn.getGameProfile().setTextures(parseTextures(forwarding.properties()));
 
         return true;
     }

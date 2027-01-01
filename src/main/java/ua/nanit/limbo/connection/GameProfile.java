@@ -29,4 +29,12 @@ public class GameProfile {
     private UUID uuid;
     @Nullable
     private String username;
+    @Nullable
+    private Textures textures;
+
+    /**
+     * The skin and cape of the player. Clients only show them with Mojang's signature.
+     */
+    public record Textures(String value, @Nullable String signature) {
+    }
 }
